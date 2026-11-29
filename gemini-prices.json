@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-11-29T10:03:03+09:00",
+  "prices": {
+    "mcdonalds": {
+      "チーズチーズてりやきチキンジューシーマック": {
+        "price": "¥540",
+        "source": "https://www.mcdonalds.co.jp/company/news/2026/1102a/",
+        "checked_at": "2026-11-29"
+      },
+      "三角チョコパイ ホワイトチョコ&カスタード": {
+        "price": "¥190",
+        "source": "https://www.mcdonalds.co.jp/company/news/2026/1028a/",
+        "checked_at": "2026-11-29"
+      },
+      "エッグチーズバーガー": {
+        "price": "¥280",
+        "source": "https://www.mcdonalds.co.jp/products/7070/",
+        "checked_at": "2026-11-29"
+      }
+    },
+    "nakau": {
+      "鶏から(単品)": {
+        "price": "¥150",
+        "source": "https://www.nakau.co.jp/jp/menu/category/9.html",
+        "checked_at": "2026-11-29"
+      },
+      "天然いくら丼": {
+        "price": "¥1,780",
+        "source": "https://www.nakau.co.jp/jp/menu/detail/in/6363.html",
+        "checked_at": "2026-11-29"
+      }
+    },
+    "olive-no-oka": {}
+  }
+}

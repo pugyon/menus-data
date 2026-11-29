@@ -21,6 +21,7 @@ import { dirname, join} from 'node:path';
 import { fileURLToPath} from 'node:url';
 
 const OUTPUT_PATH = join(dirname(fileURLToPath(import.meta.url)), 'menus.json');
+const GEMINI_PRICES_PATH = join(dirname(fileURLToPath(import.meta.url)), 'gemini-prices.json');
 const PRICE_PLACEHOLDER = '店舗公表値';
 const TABECAL_API_BASE = 'https://tabecal.com/api/v1';
 
@@ -1627,25 +1628,57 @@ async function resolvePriceOlive(item) {
   return null;
 }
 
+/* ---------- Gemini 抽出価格（最終フォールバック） ----------
+ * gemini-prices.json は週次ジョブが公式メニューページ／公式CSVから Gemini で抽出して
+ * 更新する補助インデックス。公式リゾルバで価格が取れなかった項目だけに使う。
+ * 形式: { "prices": { "<slug>": { "<商品名>": { "price": "¥1,234", "source": "...", "checked_at": "..." } } } } */
+let geminiPriceIndexCache = undefined; // Map("slug::name" -> price文字列) | null
+
+async function loadGeminiPriceIndex() {
+  if (geminiPriceIndexCache !== undefined) return geminiPriceIndexCache;
+  try {
+    const text = await readFile(GEMINI_PRICES_PATH, 'utf8');
+    const data = JSON.parse(text);
+    const map = new Map();
+    for (const [slug, items] of Object.entries(data?.prices || {})) {
+      for (const [name, v] of Object.entries(items || {})) {
+        const price = typeof v === 'string' ? v : v?.price;
+        if (price) map.set(`${slug}::${name}`, price);
+      }
+    }
+    geminiPriceIndexCache = map.size > 0 ? map : null;
+    if (geminiPriceIndexCache) console.log(`[Price] Gemini抽出価格インデックス: ${map.size} 件`);
+  } catch {
+    geminiPriceIndexCache = null;
+  }
+  return geminiPriceIndexCache;
+}
+
 async function resolveItemPrice(item, chain) {
   const slug = chain?.slug || item.brandSlug || '';
+  let result = null;
   try {
     switch (slug) {
-      case 'olive-no-oka': return await resolvePriceOlive(item);
-      case 'sutadonya': return await resolvePriceSutadonya(item);
-      case 'mcdonalds': return await resolvePriceMcdonalds(item);
-      case 'joyfull': return await resolvePriceJoyfull(item);
+      case 'olive-no-oka': result = await resolvePriceOlive(item); break;
+      case 'sutadonya': result = await resolvePriceSutadonya(item); break;
+      case 'mcdonalds': result = await resolvePriceMcdonalds(item); break;
+      case 'joyfull': result = await resolvePriceJoyfull(item); break;
       case 'gusto':
       case 'bamiyan':
-      case 'yumean': return await resolvePriceSkylark(item, chain);
-      case 'bikkuri-donkey': return await resolvePriceBikkuriDonkey(item);
-      case 'nakau': return await resolvePriceNakau(item);
-      default: return await resolvePriceGeneric(item, chain);
+      case 'yumean': result = await resolvePriceSkylark(item, chain); break;
+      case 'bikkuri-donkey': result = await resolvePriceBikkuriDonkey(item); break;
+      case 'nakau': result = await resolvePriceNakau(item); break;
+      default: result = await resolvePriceGeneric(item, chain);
     }
   } catch (err) {
     console.warn(`[Price] ${item.brand}「${item.name}」の価格解決中にエラー:`, err.message);
-    return null;
+    result = null;
   }
+  if (result?.price) return result;
+  const geminiIndex = await loadGeminiPriceIndex();
+  const geminiHit = geminiIndex?.get(`${slug}::${item.name}`);
+  if (geminiHit) return { price: geminiHit, method: 'gemini_extract' };
+  return result;
 }
 
 /* =====================================================================
