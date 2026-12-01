@@ -2,8 +2,8 @@
 /**
 * fetch-direct-menus.mjs
 *
-* 全14チェーンの期間限定メニューを menus.json に生成するスタンドアロンスクリプト。
-*  - 直接取得5チェーン（directOfficialOnly）: 各公式サイトから直接取得
+* 全15チェーンの期間限定メニューを menus.json に生成するスタンドアロンスクリプト。
+*  - 直接取得6チェーン（directOfficialOnly）: 各公式サイトから直接取得
 *  - タベカル系9チェーン: タベカルAPIで商品を取得し、公式画像を付与
 *
 * 取得ロジックは pugyon/Menus の scripts/sync-tabecal.js から移植したもの。
@@ -25,8 +25,8 @@ const GEMINI_PRICES_PATH = join(dirname(fileURLToPath(import.meta.url)), 'gemini
 const PRICE_PLACEHOLDER = '店舗公表値';
 const TABECAL_API_BASE = 'https://tabecal.com/api/v1';
 
-/* 対象チェーン（pugyon/Menus の chains.json の14件と同内容。
-   directOfficialOnly: true の5件は公式サイト直接取得、それ以外はタベカルAPI経由） */
+/* 対象チェーン（pugyon/Menus の chains.json の15件と同内容。
+   directOfficialOnly: true の6件は公式サイト直接取得、それ以外はタベカルAPI経由） */
 const CHAINS = [
 {
 id: 'bikkuri-donkey', name: 'びっくりドンキー', slug: 'bikkuri-donkey', domain: 'bikkuri-donkey.com',
@@ -111,6 +111,12 @@ id: 'marugen', name: '丸源ラーメン', slug: 'marugen', domain: 'syodai-maru
 menuPage: 'https://www.syodai-marugen.jp/menu/season',
 logo: 'https://www.syodai-marugen.jp/wp-content/themes/official2026/assets/images/common/logo.svg',
 emoji: '🍜', bg: '#fde8e8', defaultCategory: '期間限定', directOfficialOnly: true, enabled: true
+},
+{
+id: 'kagetsu', name: 'らあめん花月嵐', slug: 'kagetsu', domain: 'kagetsu.co.jp',
+menuPage: 'https://www.kagetsu.co.jp/menu/limited/',
+logo: 'https://www.kagetsu.co.jp/wp-content/themes/main-theme/images/common/logo-main.png',
+emoji: '🌙', bg: '#fff0e0', defaultCategory: '期間限定', directOfficialOnly: true, enabled: true
 }
 ];
 
@@ -818,6 +824,65 @@ const domain = chain.domain || '';
 try {
 if (chain.slug === 'marugen' || chain.name === '丸源ラーメン' || domain.includes('syodai-marugen')) {
 return await fetchMarugenLimitedMenus(chain);
+}
+
+// らあめん花月嵐公式の期間限定メニュー直接パース
+// 一覧（/menu/limited/）から詳細ページへのリンクと商品名を取り、
+// 詳細ページに「販売終了」の表示があるものを除外する。
+// 価格は公式ページ・告知画像のいずれにも載らないため店舗公表値とする。
+if (chain.slug === 'kagetsu' || chain.name === 'らあめん花月嵐' || domain.includes('kagetsu')) {
+const listRes = await fetch('https://www.kagetsu.co.jp/menu/limited/', {
+headers: { 'User-Agent': 'Mozilla/5.0' },
+signal: AbortSignal.timeout(8000)
+});
+if (listRes.ok) {
+const listHtml = await listRes.text();
+const candMap = new Map();
+const linkRe = /<a[^>]*href="(https:\/\/www\.kagetsu\.co\.jp\/menu\/newitem-(\d+)\/)"[^>]*>([\s\S]*?)<\/a>/gi;
+let lm;
+while ((lm = linkRe.exec(listHtml)) !== null) {
+const num = parseInt(lm[2], 10);
+if (candMap.has(num)) continue;
+const imgM = lm[3].match(/<img[^>]+src="([^"]+)"[^>]*alt="([^"]*)"/i);
+const name = imgM ? imgM[2].trim() : '';
+if (!name) continue;
+candMap.set(num, { num: num, url: lm[1], name: name, thumb: imgM ? imgM[1] : '' });
+}
+const cands = [...candMap.values()].sort((a, b) => b.num - a.num).slice(0, 6);
+for (const cand of cands) {
+if (items.length >= 10) break;
+let detailHtml = '';
+try {
+const dRes = await fetch(cand.url, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(8000) });
+if (dRes.ok) detailHtml = await dRes.text();
+} catch (e) {}
+if (!detailHtml) continue;
+if (detailHtml.includes('販売終了')) continue;
+let image = cand.thumb;
+const upImgs = [...detailHtml.matchAll(/<img[^>]+src="([^"]*wp-content\/uploads[^"]+)"/gi)].map(x => x[1]);
+const prodImg = upImgs.find(u => u.includes('商品画像') || u.includes('商品_画像')) ||
+upImgs.find(u => /\.png($|\?)/i.test(u) && !/logo/i.test(u) && !u.includes('ロゴ') && !u.includes('ヘッダー'));
+if (prodImg) image = prodImg;
+items.push({
+id: `kagetsu_lim_${items.length + 1}`,
+brand: chain.name,
+brandSlug: chain.slug || chain.id,
+category: '期間限定',
+name: cand.name,
+description: 'らあめん花月嵐 公式発表の期間限定メニュー',
+price: '店舗公表値',
+sourceUrl: cand.url,
+emoji: chain.emoji || '🌙',
+bg: chain.bg || '#fff0e0',
+isLimited: true,
+isNew: true,
+isOfficial: true,
+sourceDate: '期間限定メニュー',
+image: image
+});
+}
+}
+return items;
 }
 
 // かつや公式の期間限定メニュー直接パース

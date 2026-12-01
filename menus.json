@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T09:45:50.091Z",
+  "generated_at": "2026-12-01T10:02:26.068Z",
   "chains": {
     "bikkuri-donkey": {
       "name": "びっくりドンキー",
@@ -2986,6 +2986,79 @@
           "isOfficial": true,
           "sourceDate": "期間限定メニュー",
           "image": "https://www.syodai-marugen.jp/wp-content/themes/official2026/legacy/img/menu/season_dessert/2609_mikan/dessert_img1.webp"
+        }
+      ]
+    },
+    "kagetsu": {
+      "name": "らあめん花月嵐",
+      "items": [
+        {
+          "id": "kagetsu_lim_1",
+          "brand": "らあめん花月嵐",
+          "brandSlug": "kagetsu",
+          "category": "期間限定",
+          "name": "濃厚豚骨ラーメン博多だるま",
+          "description": "らあめん花月嵐 公式発表の期間限定メニュー",
+          "price": "店舗公表値",
+          "sourceUrl": "https://www.kagetsu.co.jp/menu/newitem-249/",
+          "emoji": "🌙",
+          "bg": "#fff0e0",
+          "isLimited": true,
+          "isNew": true,
+          "isOfficial": true,
+          "sourceDate": "期間限定メニュー",
+          "image": "https://www.kagetsu.co.jp/wp-content/uploads/2026/11/博多だるま.png"
+        },
+        {
+          "id": "kagetsu_lim_2",
+          "brand": "らあめん花月嵐",
+          "brandSlug": "kagetsu",
+          "category": "期間限定",
+          "name": "味噌麺処花道庵",
+          "description": "らあめん花月嵐 公式発表の期間限定メニュー",
+          "price": "店舗公表値",
+          "sourceUrl": "https://www.kagetsu.co.jp/menu/newitem-248/",
+          "emoji": "🌙",
+          "bg": "#fff0e0",
+          "isLimited": true,
+          "isNew": true,
+          "isOfficial": true,
+          "sourceDate": "期間限定メニュー",
+          "image": "https://www.kagetsu.co.jp/wp-content/uploads/2026/10/花月庵_商品_画像.png"
+        },
+        {
+          "id": "kagetsu_lim_3",
+          "brand": "らあめん花月嵐",
+          "brandSlug": "kagetsu",
+          "category": "期間限定",
+          "name": "旭川ラーメン蜂屋",
+          "description": "らあめん花月嵐 公式発表の期間限定メニュー",
+          "price": "店舗公表値",
+          "sourceUrl": "https://www.kagetsu.co.jp/menu/newitem-247/",
+          "emoji": "🌙",
+          "bg": "#fff0e0",
+          "isLimited": true,
+          "isNew": true,
+          "isOfficial": true,
+          "sourceDate": "期間限定メニュー",
+          "image": "https://www.kagetsu.co.jp/wp-content/uploads/2026/09/蜂屋_商品画像.png"
+        },
+        {
+          "id": "kagetsu_lim_4",
+          "brand": "らあめん花月嵐",
+          "brandSlug": "kagetsu",
+          "category": "期間限定",
+          "name": "嵐げんこつらあめんスタミナ月見",
+          "description": "らあめん花月嵐 公式発表の期間限定メニュー",
+          "price": "店舗公表値",
+          "sourceUrl": "https://www.kagetsu.co.jp/menu/newitem-246/",
+          "emoji": "🌙",
+          "bg": "#fff0e0",
+          "isLimited": true,
+          "isNew": true,
+          "isOfficial": true,
+          "sourceDate": "期間限定メニュー",
+          "image": "https://www.kagetsu.co.jp/wp-content/uploads/2026/08/sutaminatsukimi.png"
         }
       ]
     }
