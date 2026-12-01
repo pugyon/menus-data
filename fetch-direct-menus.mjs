@@ -1351,7 +1351,7 @@ async function fetchTabecalChainMenus(chain, previousItems) {
     const dateText = d.addedEvent ? `新発売 (${d.addedEvent.event_date})` : (d.valid_from ? `公表日: ${d.valid_from}` : '最新公表値');
 
     d.price = priceStr;
-    d.description = `${nutText} タベカルAPI同期（公式栄養公表値）。${dateText}`;
+    d.description = dateText; // 出典表示はボードのフッターに集約（タベカル規約の指定文言）
     d.sourceDate = dateText;
     delete d.prices;
     delete d.kcals;
