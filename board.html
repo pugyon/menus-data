@@ -175,6 +175,21 @@ main,footer,.menus-section,.quick-brands,.guide{min-width:0}
   .card-image{height:100px}
   .header-actions .install-btn{font-size:10px;gap:4px}
 }
+
+/* 精錬オーバーライド（2026-12-01） */
+.section-label{font:700 12px "Zen Kaku Gothic New",sans-serif;letter-spacing:.04em;color:var(--ink);margin:0;white-space:nowrap}
+.badge{border-radius:99px;padding:3px 8px}
+.brand-chip-logo-box img{max-width:18px;max-height:18px;object-fit:contain;display:block}
+.menu-card .price{display:block;margin:1px 0 5px}
+.price-note{font-family:"Zen Kaku Gothic New",sans-serif;font-size:11px;font-weight:400;color:var(--muted)}
+.guide{display:block;padding:26px 7%}
+.guide-fold summary{font:700 15px "Zen Kaku Gothic New",sans-serif;color:#fff;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}
+.guide-fold summary::-webkit-details-marker{display:none}
+.guide-fold summary::after{content:"＋";font-weight:400;font-size:14px}
+.guide-fold[open] summary::after{content:"−"}
+.guide-fold .guide-note{margin-top:14px}
+.guide-fold .guide-steps{margin-top:20px}
+.guide-install-btn{margin-top:22px;background:#fff;color:var(--ink);border:0;border-radius:99px;padding:10px 18px;font:700 12px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
 </style>
   </head>
   <body>
@@ -188,19 +203,16 @@ main,footer,.menus-section,.quick-brands,.guide{min-width:0}
           <a href="#menus">限定メニュー</a>
           <a href="#guide">使い方</a>
         </nav>
-        <div class="header-actions">
-          <button class="install-btn" id="installBtn" type="button" aria-label="アプリをインストール"><span>📲</span> アプリをインストール</button>
-        </div>
-      </header>
+        </header>
 
       <section class="quick-brands" aria-label="ブランドから選ぶ">
-        <p>BRAND</p>
+        <h2 class="section-label">お店から選ぶ</h2>
         <div id="brandChips"></div>
       </section>
 
       <section class="menus-section" id="menus">
         <div class="section-heading">
-          <div><p class="eyebrow">PICK UP NOW</p><h2>いま、食べたい限定メニュー</h2></div>
+          <div><h2>いま、食べたい限定メニュー</h2></div>
           <p class="updated" id="updatedAt">公式情報を取得中…</p>
         </div>
         <div class="menu-tabs" role="tablist" aria-label="メニューの表示切替">
@@ -215,12 +227,14 @@ main,footer,.menus-section,.quick-brands,.guide{min-width:0}
       </section>
 
       <section class="guide" id="guide">
-        <div><p class="eyebrow">HOW IT WORKS</p><h2>旬の“気になる”を、<br />見逃さない。</h2><p class="guide-note">スシローの価格は稲城百村店、びっくりドンキーの価格は狛江店のものです</p></div>
+        <details class="guide-fold"><summary>使い方</summary><p class="guide-note">スシローの価格は稲城百村店、びっくりドンキーの価格は狛江店のものです</p>
         <div class="guide-steps">
           <article><span>01</span><h3>ブランドを選ぶ</h3><p>いつものお店も、<br />ちょっと気になるお店も。</p></article>
           <article><span>02</span><h3>限定品を見つける</h3><p>発売日と価格がひと目で<br />わかります。</p></article>
           <article><span>03</span><h3>公式で最終確認</h3><p>気になる一皿は公式リンクから<br />詳細をチェック。</p></article>
         </div>
+        <button class="guide-install-btn" id="installBtnGuide" type="button">📲 ホーム画面への追加方法を見る</button>
+      </details>
       </section>
     </main>
     <footer>
@@ -303,13 +317,13 @@ main,footer,.menus-section,.quick-brands,.guide{min-width:0}
             <span class="badge badge-official">公式画像</span>
           </div>
           <button class="heart" type="button" aria-label="お気に入りに追加">♡</button>
-          <span class="expiry"></span>
         </div>
         <div class="card-body">
           <div class="card-meta"><span class="brand-label"></span></div>
           <h3></h3>
+          <strong class="price"></strong>
           <p class="description"></p>
-          <div class="card-bottom"><strong class="price"></strong><a class="official-link" target="_blank" rel="noopener noreferrer">公式サイトで見る ↗</a></div>
+          <div class="card-bottom"><a class="official-link" target="_blank" rel="noopener noreferrer">公式サイトで見る ↗</a></div>
         </div>
       </article>
     </template>
@@ -359,7 +373,7 @@ function brandLogoError(img, emoji) {
     img.dataset.retried = '1';
     const src = img.src;
     setTimeout(() => { if (img.isConnected) img.src = src; },
-  { name: 'らあめん花月嵐', emoji: '🌙', logo: 'https://www.kagetsu.co.jp/wp-content/themes/main-theme/images/common/logo-main.png' }, 1500);
+  { name: 'らあめん花月嵐', emoji: '🌙', logo: 'https://www.kagetsu.co.jp/wp-content/themes/main-theme/images/favicon.png' }, 1500);
     return;
   }
   const s = document.createElement('span');
@@ -444,7 +458,6 @@ function renderMenus() {
       card.querySelector('.dish-emoji').style.display = 'block';
     }
     card.querySelector('.dish-emoji').textContent = m.emoji || '🍽️';
-    card.querySelector('.expiry').textContent = m.sourceDate || '公式情報';
     
     // Badges
     const newBadge = card.querySelector('.badge-new');
@@ -465,6 +478,7 @@ function renderMenus() {
     card.querySelector('h3').textContent = m.name;
     card.querySelector('.description').textContent = m.description;
     card.querySelector('.price').textContent = m.price;
+    card.querySelector('.price').classList.toggle('price-note', !/\d/.test(m.price || ''));
     const link = card.querySelector('.official-link');
     link.href = m.sourceUrl;
     card.querySelector('.heart').addEventListener('click', e => {
@@ -746,6 +760,7 @@ function closeInstallGuideModal() {
 }
 
 installBtn?.addEventListener('click', openInstallGuideModal);
+document.querySelector('#installBtnGuide')?.addEventListener('click', openInstallGuideModal);
 
 installModalCloseBtn?.addEventListener('click', closeInstallGuideModal);
 installModalOkBtn?.addEventListener('click', closeInstallGuideModal);
