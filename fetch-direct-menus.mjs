@@ -56,7 +56,12 @@ emoji: '🥟', bg: '#faecd5', defaultCategory: '期間限定', enabled: true
 id: 'joyfull', name: 'ジョイフル', slug: 'joyfull', domain: 'joyfull.co.jp',
 menuPage: 'https://www.joyfull.co.jp/menu/',
 logo: 'https://files.joyfull.co.jp/assets/front/img/joyfull-logo-cut.png',
-emoji: '🍖', bg: '#ffecd9', defaultCategory: 'コラボ限定', enabled: true
+emoji: '🍖', bg: '#ffecd9', defaultCategory: 'コラボ限定', enabled: true,
+// 「世界の山ちゃん」コラボは2026年の販売終了を公式特集ページで確認（2026-12-01）。
+// 公式商品ページも削除済みだがタベカル側に残っているため、名称で除外する。
+excludeNameIncludes: ['世界の山ちゃん幻のコショウ'],
+// 公式の商品詳細ページが 404 の商品は販売終了として落とす（特集ページで終了確認済みの残存対策）
+dropWhenSourcePage404: true
 },
 {
 id: 'nakau', name: 'なか卯', slug: 'nakau', domain: 'nakau.co.jp',
@@ -612,6 +617,18 @@ async function resolveOfficialImage({ brand, name, chain, sourceUrlHint = '' }) 
   if (!result.sourceUrl) result.sourceUrl = sourceUrlHint || fallbackUrl;
   if (isDomainRootUrl(result.sourceUrl)) {
     result.sourceUrl = chain?.menuPage || '';
+  }
+
+  // 解決した画像 URL 自体がリンク切れなら採用しない（2026-12-01）
+  if (result.image && !result.image.startsWith('data:')) {
+    try {
+      const res = await fetch(result.image, { method: 'HEAD', redirect: 'follow', signal: AbortSignal.timeout(8000) });
+      const ct = (res.headers.get('content-type') || '').toLowerCase();
+      if (res.status === 404 || res.status === 410 || (res.ok && ct.includes('text/html'))) {
+        console.warn(`[Image] リンク切れ画像を不採用にしました: ${brand} / ${name} -> ${result.image}`);
+        result = { image: '', sourceUrl: result.sourceUrl || sourceUrlHint || fallbackUrl, isOfficial: false, method: 'dead_image_dropped' };
+      }
+    } catch { /* 判定不能なものはそのまま採用する */ }
   }
 
   if (result.image) imageMemCache.set(key, result);
@@ -1303,8 +1320,17 @@ async function fetchTabecalChainMenus(chain, previousItems) {
       return (b.valid_from || '').localeCompare(a.valid_from || '');
     });
 
+    // 販売終了など、チェーン設定で除外指定された商品を落とす（上位10件の選定前）
+    const excludeInc = chain.excludeNameIncludes || [];
+    const filtered = excludeInc.length
+      ? sorted.filter(d => !excludeInc.some(kw => (d.name || '').includes(kw)))
+      : sorted;
+    if (filtered.length !== sorted.length) {
+      console.log(`[Tabecal] ${chain.name}: 除外指定で ${sorted.length - filtered.length} 件を除外しました`);
+    }
+
     // ブランドごとに新しい順に最大10件まで厳選
-    fetchedItems = sorted.slice(0, 10);
+    fetchedItems = filtered.slice(0, 10);
   }
 
   // 3. APIで取得できた商品の整形 & 公式商品ページ/公式画像の解決
@@ -1343,6 +1369,18 @@ async function fetchTabecalChainMenus(chain, previousItems) {
     d.isOfficial = resolved.isOfficial;
     d.imageMethod = resolved.method;
     d.sourceUrl = resolved.sourceUrl || chain.menuPage;
+
+    // 販売終了チェック（チェーン設定時のみ）: 公式の商品詳細ページ自体が
+    // 404 の商品は販売終了として結果から落とす（2026-12-01 ジョイフルで導入）
+    if (chain.dropWhenSourcePage404 && d.sourceUrl && chain.domain && d.sourceUrl.includes(chain.domain)) {
+      try {
+        const res = await fetch(d.sourceUrl, { method: 'HEAD', redirect: 'follow', signal: AbortSignal.timeout(8000) });
+        if (res.status === 404 || res.status === 410) {
+          console.log(`[Tabecal] ${chain.name}: 公式ページが無いため販売終了として除外: ${d.name}`);
+          continue;
+        }
+      } catch { /* 判定不能なものは残す */ }
+    }
 
     results.push(d);
   }
@@ -1755,6 +1793,40 @@ async function main() {
   try {
     previous = JSON.parse(await readFile(OUTPUT_PATH, 'utf-8'));
   } catch { /* 初回は無し */ }
+
+  // リンク切れ画像のシード防止（2026-12-01）: 前回画像のうち 404/410 や
+  // HTML を返す URL はリンク切れとして前回データ側で無効化し、再解決させる。
+  // （コラボ終了で公式ページが消えた後も死んだ画像 URL が残り続けた問題への対処）
+  if (previous?.chains) {
+    const urlSet = new Set();
+    for (const prevChain of Object.values(previous.chains)) {
+      for (const m of prevChain?.items || []) {
+        if (m?.image && !isGenericImageUrl(m.image)) urlSet.add(m.image);
+      }
+    }
+    const deadUrls = new Set();
+    const urls = [...urlSet];
+    let cursor = 0;
+    const checkOne = async (url) => {
+      try {
+        const res = await fetch(url, { method: 'HEAD', redirect: 'follow', signal: AbortSignal.timeout(8000) });
+        const ct = (res.headers.get('content-type') || '').toLowerCase();
+        if (res.status === 404 || res.status === 410 || (res.ok && ct.includes('text/html'))) deadUrls.add(url);
+      } catch { /* 判定不能なものは保持する */ }
+    };
+    await Promise.all(Array.from({ length: 8 }, async () => {
+      while (cursor < urls.length) await checkOne(urls[cursor++]);
+    }));
+    if (deadUrls.size > 0) {
+      let dropped = 0;
+      for (const prevChain of Object.values(previous.chains)) {
+        for (const m of prevChain?.items || []) {
+          if (m?.image && deadUrls.has(m.image)) { m.image = ''; dropped++; }
+        }
+      }
+      console.log(`[Image Cache] リンク切れ画像 ${deadUrls.size} 件（${dropped} 商品分）をシードから除外しました`);
+    }
+  }
 
   // 前回 menus.json を画像解決のキャッシュとして imageMemCache にシードする。
   // 同一商品（ブランド＋商品名）があれば image を引き継ぎ、不足分だけを
