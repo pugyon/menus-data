@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T08:43:03.753Z",
+  "generated_at": "2026-12-07T09:42:46.388Z",
   "chains": {
     "bikkuri-donkey": {
       "name": "びっくりドンキー",
@@ -364,13 +364,14 @@
             "new_value": "255.0",
             "item_key": "871939b816dec933"
           },
-          "price": "店舗公表値",
+          "price": "¥250~",
           "description": "新発売 (2026-12-02)",
           "sourceDate": "新発売 (2026-12-02)",
           "image": "https://www.mcdonalds.co.jp/media_library/39909/file.jpg?20261126094606",
           "isOfficial": true,
           "imageMethod": "official_site_search",
-          "sourceUrl": "https://www.mcdonalds.co.jp/company/news/2026/1126a/"
+          "sourceUrl": "https://www.mcdonalds.co.jp/company/news/2026/1126a/",
+          "priceMethod": "gemini_extract"
         },
         {
           "id": "tabecal_mcdonalds_4337d84c95dd7260",
@@ -1388,13 +1389,14 @@
             "new_value": "649.0",
             "item_key": "102f1a3aaacea022"
           },
-          "price": "店舗公表値",
+          "price": "¥878",
           "description": "新発売 (2026-12-02)",
           "sourceDate": "新発売 (2026-12-02)",
           "image": "https://www.joyfull.co.jp/menu/557/image",
           "isOfficial": true,
           "imageMethod": "json_ld",
-          "sourceUrl": "https://www.joyfull.co.jp/menu/557"
+          "sourceUrl": "https://www.joyfull.co.jp/menu/557",
+          "priceMethod": "gemini_extract"
         },
         {
           "id": "tabecal_joyfull_85ba4162e2f6d878",
@@ -1421,13 +1423,14 @@
             "new_value": "1178.0",
             "item_key": "85ba4162e2f6d878"
           },
-          "price": "店舗公表値",
+          "price": "¥1,208",
           "description": "新発売 (2026-12-02)",
           "sourceDate": "新発売 (2026-12-02)",
           "image": "https://www.joyfull.co.jp/menu/245/image",
           "isOfficial": true,
           "imageMethod": "json_ld",
-          "sourceUrl": "https://www.joyfull.co.jp/menu/245"
+          "sourceUrl": "https://www.joyfull.co.jp/menu/245",
+          "priceMethod": "gemini_extract"
         },
         {
           "id": "tabecal_joyfull_321c9f842ad23bd8",
@@ -1454,13 +1457,14 @@
             "new_value": "548.0",
             "item_key": "321c9f842ad23bd8"
           },
-          "price": "店舗公表値",
+          "price": "¥735",
           "description": "新発売 (2026-12-02)",
           "sourceDate": "新発売 (2026-12-02)",
           "image": "https://www.joyfull.co.jp/menu/51/image",
           "isOfficial": true,
           "imageMethod": "json_ld",
-          "sourceUrl": "https://www.joyfull.co.jp/menu/51"
+          "sourceUrl": "https://www.joyfull.co.jp/menu/51",
+          "priceMethod": "gemini_extract"
         },
         {
           "id": "tabecal_joyfull_4b1b75a39e7a2060",
@@ -1555,13 +1559,14 @@
             "new_value": "781.0",
             "item_key": "f1f5c822db8141ba"
           },
-          "price": "店舗公表値",
+          "price": "¥922",
           "description": "新発売 (2026-12-02)",
           "sourceDate": "新発売 (2026-12-02)",
           "image": "https://www.joyfull.co.jp/menu/251/image",
           "isOfficial": true,
           "imageMethod": "json_ld",
-          "sourceUrl": "https://www.joyfull.co.jp/menu/251"
+          "sourceUrl": "https://www.joyfull.co.jp/menu/251",
+          "priceMethod": "gemini_extract"
         },
         {
           "id": "tabecal_joyfull_abf318f7021d0d9d",
@@ -1588,13 +1593,14 @@
             "new_value": "635.0",
             "item_key": "abf318f7021d0d9d"
           },
-          "price": "店舗公表値",
+          "price": "¥878",
           "description": "新発売 (2026-12-02)",
           "sourceDate": "新発売 (2026-12-02)",
           "image": "https://www.joyfull.co.jp/menu/252/image",
           "isOfficial": true,
           "imageMethod": "json_ld",
-          "sourceUrl": "https://www.joyfull.co.jp/menu/252"
+          "sourceUrl": "https://www.joyfull.co.jp/menu/252",
+          "priceMethod": "gemini_extract"
         },
         {
           "id": "tabecal_joyfull_babb651c6ac082b0",
@@ -1689,13 +1695,14 @@
             "new_value": "885.0",
             "item_key": "e5a317b54a5ba980"
           },
-          "price": "店舗公表値",
+          "price": "¥1,065",
           "description": "新発売 (2026-12-02)",
           "sourceDate": "新発売 (2026-12-02)",
           "image": "https://www.joyfull.co.jp/menu/337/image",
           "isOfficial": true,
           "imageMethod": "json_ld",
-          "sourceUrl": "https://www.joyfull.co.jp/menu/337"
+          "sourceUrl": "https://www.joyfull.co.jp/menu/337",
+          "priceMethod": "gemini_extract"
         }
       ]
     },
@@ -2033,13 +2040,14 @@
             "new_value": "704.0",
             "item_key": "e841ef11bed0f908"
           },
-          "price": "店舗公表値",
+          "price": "¥670",
           "description": "新発売 (2026-12-03)",
           "sourceDate": "新発売 (2026-12-03)",
           "image": "https://www.nakau.co.jp/upload/Images/220701_Torikaradon.jpg",
           "isOfficial": true,
           "imageMethod": "official_site_search",
-          "sourceUrl": "https://www.nakau.co.jp/jp/news/932/"
+          "sourceUrl": "https://www.nakau.co.jp/jp/news/932/",
+          "priceMethod": "gemini_extract"
         }
       ]
     },
@@ -3350,7 +3358,7 @@
           "category": "期間限定",
           "name": "濃厚豚骨ラーメン博多だるま",
           "description": "らあめん花月嵐 公式発表の期間限定メニュー",
-          "price": "店舗公表値",
+          "price": "¥980",
           "sourceUrl": "https://www.kagetsu.co.jp/menu/newitem-249/",
           "emoji": "🌙",
           "bg": "#fff0e0",
@@ -3358,7 +3366,8 @@
           "isNew": true,
           "isOfficial": true,
           "sourceDate": "期間限定メニュー",
-          "image": "https://www.kagetsu.co.jp/wp-content/uploads/2026/11/博多だるま.png"
+          "image": "https://www.kagetsu.co.jp/wp-content/uploads/2026/11/博多だるま.png",
+          "priceMethod": "gemini_extract"
         },
         {
           "id": "kagetsu_lim_2",
@@ -3367,7 +3376,7 @@
           "category": "期間限定",
           "name": "味噌麺処花道庵",
           "description": "らあめん花月嵐 公式発表の期間限定メニュー",
-          "price": "店舗公表値",
+          "price": "¥990",
           "sourceUrl": "https://www.kagetsu.co.jp/menu/newitem-248/",
           "emoji": "🌙",
           "bg": "#fff0e0",
@@ -3375,7 +3384,8 @@
           "isNew": true,
           "isOfficial": true,
           "sourceDate": "期間限定メニュー",
-          "image": "https://www.kagetsu.co.jp/wp-content/uploads/2026/10/花月庵_商品_画像.png"
+          "image": "https://www.kagetsu.co.jp/wp-content/uploads/2026/10/花月庵_商品_画像.png",
+          "priceMethod": "gemini_extract"
         },
         {
           "id": "kagetsu_lim_3",
@@ -3384,7 +3394,7 @@
           "category": "期間限定",
           "name": "旭川ラーメン蜂屋",
           "description": "らあめん花月嵐 公式発表の期間限定メニュー",
-          "price": "店舗公表値",
+          "price": "¥980",
           "sourceUrl": "https://www.kagetsu.co.jp/menu/newitem-247/",
           "emoji": "🌙",
           "bg": "#fff0e0",
@@ -3392,7 +3402,8 @@
           "isNew": true,
           "isOfficial": true,
           "sourceDate": "期間限定メニュー",
-          "image": "https://www.kagetsu.co.jp/wp-content/uploads/2026/09/蜂屋_商品画像.png"
+          "image": "https://www.kagetsu.co.jp/wp-content/uploads/2026/09/蜂屋_商品画像.png",
+          "priceMethod": "gemini_extract"
         }
       ]
     }
