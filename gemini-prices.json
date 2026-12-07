@@ -1,1 +1,68 @@
-{"generated_at":"2026-11-30T09:45:00+09:00","prices":{"mcdonalds":{"グラコロ":{"checked_at":"2026-11-30","price":"¥460~","source":"https://www.mcdonalds.co.jp/company/news/2026/1119a/"}}}}
+{
+  "generated_at": "2026-12-07T09:34:31+09:00",
+  "prices": {
+    "mcdonalds": {
+      "とろ～り3種のチーズのビーフシチューパイ": {
+        "price": "¥250~",
+        "source": "https://www.mcdonalds.co.jp/products/2510/",
+        "checked_at": "2026-12-07"
+      }
+    },
+    "joyfull": {
+      "てりたまハンバーグ（単品）": {
+        "price": "¥878",
+        "source": "https://www.joyfull.co.jp/menu/557",
+        "checked_at": "2026-12-07"
+      },
+      "どど～ん！っと大きなミックスグリル（単品）": {
+        "price": "¥1,208",
+        "source": "https://www.joyfull.co.jp/menu/245",
+        "checked_at": "2026-12-07"
+      },
+      "ひとくちチキンステーキにんにく醤油（単品）": {
+        "price": "¥735",
+        "source": "https://www.joyfull.co.jp/menu/51",
+        "checked_at": "2026-12-07"
+      },
+      "グランチーズハンバーグ（単品）": {
+        "price": "¥922",
+        "source": "https://www.joyfull.co.jp/menu/251",
+        "checked_at": "2026-12-07"
+      },
+      "グランペッパーハンバーグ（単品）": {
+        "price": "¥878",
+        "source": "https://www.joyfull.co.jp/menu/252",
+        "checked_at": "2026-12-07"
+      },
+      "チキンステーキ＆ハンバーグ（単品）": {
+        "price": "¥1,065",
+        "source": "https://www.joyfull.co.jp/menu/337",
+        "checked_at": "2026-12-07"
+      }
+    },
+    "nakau": {
+      "鶏から": {
+        "price": "¥670",
+        "source": "https://www.nakau.co.jp/jp/menu/category/9.html",
+        "checked_at": "2026-12-07"
+      }
+    },
+    "kagetsu": {
+      "濃厚豚骨ラーメン博多だるま": {
+        "price": "¥980",
+        "source": "https://www.kagetsu.co.jp/menu/newitem-249/",
+        "checked_at": "2026-12-07"
+      },
+      "味噌麺処花道庵": {
+        "price": "¥990",
+        "source": "https://www.kagetsu.co.jp/menu/newitem-248/",
+        "checked_at": "2026-12-07"
+      },
+      "旭川ラーメン蜂屋": {
+        "price": "¥980",
+        "source": "https://www.kagetsu.co.jp/menu/newitem-247/",
+        "checked_at": "2026-12-07"
+      }
+    }
+  }
+}
