@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T15:32:55.076Z",
+  "generated_at": "2026-12-13T14:21:40.632Z",
   "chains": {
     "bikkuri-donkey": {
       "name": "びっくりドンキー",
@@ -2517,10 +2517,10 @@
           "id": "tabecal_olive-no-oka_7738a09b401b7c49",
           "brand": "オリーブの丘",
           "brandSlug": "olive-no-oka",
-          "category": "期間限定",
+          "category": "季節限定",
           "name": "地中海風海の幸のカニクリームスープパスタ",
-          "protein_g": null,
-          "salt_g": null,
+          "protein_g": 26.9,
+          "salt_g": 6.3,
           "valid_from": "2026-12-02",
           "emoji": "🫒",
           "bg": "#eef2dc",
