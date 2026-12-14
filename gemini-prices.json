@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T09:34:31+09:00",
+  "generated_at": "2026-12-14T09:28:14+09:00",
   "prices": {
     "mcdonalds": {
       "とろ～り3種のチーズのビーフシチューパイ": {
@@ -42,9 +42,9 @@
     },
     "nakau": {
       "鶏から": {
-        "price": "¥670",
+        "price": "¥540",
         "source": "https://www.nakau.co.jp/jp/menu/category/9.html",
-        "checked_at": "2026-12-07"
+        "checked_at": "2026-12-14"
       }
     },
     "kagetsu": {
