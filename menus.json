@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T06:27:15.116Z",
+  "generated_at": "2026-12-19T06:04:26.399Z",
   "chains": {
     "bikkuri-donkey": {
       "name": "びっくりドンキー",
@@ -2865,6 +2865,74 @@
           "isOfficial": true,
           "sourceDate": "限定フェア・今月のグルメ",
           "image": "https://www.cocos-jpn.co.jp/menu_contents/files/menu_images/stew_cocoshe_monthly2612_pc.jpg"
+        },
+        {
+          "id": "cocos_lim_11",
+          "brand": "ココス",
+          "brandSlug": "cocos-jpn",
+          "category": "期間限定",
+          "name": "有頭海老フライ＆ビーフハンバーグステーキ",
+          "description": "数量限定 肉の旨みがぎゅっと詰まったビーフハンバーグステーキと、 サクサクの衣に包まれたプリプリ食感...",
+          "price": "税込¥1,529",
+          "sourceUrl": "https://www.cocos-jpn.co.jp/menu_contents/20261218_gochisou2612.html",
+          "emoji": "🍽️",
+          "bg": "#fef3c7",
+          "isLimited": true,
+          "isNew": true,
+          "isOfficial": true,
+          "sourceDate": "限定フェア・今月のグルメ",
+          "image": "https://www.cocos-jpn.co.jp/menu_contents/files/menu_images/gochisou_bhb2612_pc.jpg"
+        },
+        {
+          "id": "cocos_lim_12",
+          "brand": "ココス",
+          "brandSlug": "cocos-jpn",
+          "category": "期間限定",
+          "name": "有頭海老フライ＆ビーフシチュー包み145g",
+          "description": "数量限定 ココス自慢の包み焼きハンバーグと、サクサクの衣とプリプリ食感が魅力の大きな有頭海老フライを...",
+          "price": "税込¥1,639",
+          "sourceUrl": "https://www.cocos-jpn.co.jp/menu_contents/20261218_gochisou2612.html",
+          "emoji": "🍽️",
+          "bg": "#fef3c7",
+          "isLimited": true,
+          "isNew": true,
+          "isOfficial": true,
+          "sourceDate": "限定フェア・今月のグルメ",
+          "image": "https://www.cocos-jpn.co.jp/menu_contents/files/menu_images/gochisou_beefstew_foilpack2612_pc.jpg"
+        },
+        {
+          "id": "cocos_lim_13",
+          "brand": "ココス",
+          "brandSlug": "cocos-jpn",
+          "category": "期間限定",
+          "name": "有頭海老フライ＆カットステーキ130g",
+          "description": "数量限定 ジューシーなカットステーキに、プリプリ食感の大きな有頭海老フライをが付いてくる！ お肉と海...",
+          "price": "税込¥1,969",
+          "sourceUrl": "https://www.cocos-jpn.co.jp/menu_contents/20261218_gochisou2612.html",
+          "emoji": "🍽️",
+          "bg": "#fef3c7",
+          "isLimited": true,
+          "isNew": true,
+          "isOfficial": true,
+          "sourceDate": "限定フェア・今月のグルメ",
+          "image": "https://www.cocos-jpn.co.jp/menu_contents/files/menu_images/gochisou_cutsteak2612_pc.jpg"
+        },
+        {
+          "id": "cocos_lim_14",
+          "brand": "ココス",
+          "brandSlug": "cocos-jpn",
+          "category": "期間限定",
+          "name": "単品 有頭海老フライ",
+          "description": "数量限定 プリプリで大きい有頭海老フライを単品でもお楽しみいただけます。 お好きなメニューにプラスし...",
+          "price": "税込¥440",
+          "sourceUrl": "https://www.cocos-jpn.co.jp/menu_contents/20261218_gochisou2612.html",
+          "emoji": "🍽️",
+          "bg": "#fef3c7",
+          "isLimited": true,
+          "isNew": true,
+          "isOfficial": true,
+          "sourceDate": "限定フェア・今月のグルメ",
+          "image": "https://www.cocos-jpn.co.jp/menu_contents/files/menu_images/gochisou_fried_shrimp2612_pc.jpg"
         }
       ]
     },
@@ -2959,25 +3027,6 @@
           "sourceDate": "新メニュー・期間限定",
           "image": "https://sutadonya.com/wp/wp-content/uploads/2026/10/ad7ff7f1e5bcd176c8ab3919068b6491-1-scaled.jpg",
           "imageMethod": "prev_menus_json",
-          "priceMethod": "sutadonya_news_article"
-        },
-        {
-          "id": "sutadon_lim_6",
-          "brand": "伝説のすた丼屋",
-          "brandSlug": "sutadonya",
-          "category": "期間限定",
-          "name": "牛ホル焼肉ピリ辛すた丼",
-          "description": "8/31(金)～販売中！「牛ホル焼肉ピリ辛すた丼」※販売終了...",
-          "price": "¥1,390",
-          "sourceUrl": "https://sutadonya.com/2026/09/16/6-25%e6%b0%b4%ef%bd%9e%e8%b2%a9%e5%a3%b2%e9%96%8b%e5%a7%8b%ef%bc%81%e3%80%8c%e7%89%9b%e3%83%9b%e3%83%ab%e7%84%bc%e8%82%89%e3%83%94%e3%83%aa%e8%be%9b%e3%81%99%e3%81%9f%e4%b8%bc%e3%80%8d/",
-          "emoji": "🥩",
-          "bg": "#fee2e2",
-          "isLimited": true,
-          "isNew": true,
-          "isOfficial": true,
-          "sourceDate": "新メニュー・期間限定",
-          "image": "https://sutadonya.com/wp/wp-content/uploads/2025/06/59b9fdcd599ca3a0d0fb718b532ff057.jpg",
-          "imageMethod": "og_image",
           "priceMethod": "sutadonya_news_article"
         }
       ]
