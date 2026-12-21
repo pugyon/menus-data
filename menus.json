@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T06:03:19.983Z",
+  "generated_at": "2026-12-21T07:05:51.676Z",
   "chains": {
     "bikkuri-donkey": {
       "name": "びっくりドンキー",
@@ -133,13 +133,14 @@
             "new_value": "503.0",
             "item_key": "5ef597daf2d952cb"
           },
-          "price": "店舗公表値",
+          "price": "¥510~",
           "description": "新発売 (2026-12-17)",
           "sourceDate": "新発売 (2026-12-17)",
           "image": "https://www.mcdonalds.co.jp/media_library/40155/file.jpg?20261209100819",
           "isOfficial": true,
           "imageMethod": "official_site_search",
-          "sourceUrl": "https://www.mcdonalds.co.jp/company/news/2026/1209a/"
+          "sourceUrl": "https://www.mcdonalds.co.jp/company/news/2026/1209a/",
+          "priceMethod": "gemini_extract"
         },
         {
           "id": "tabecal_mcdonalds_871939b816dec933",
@@ -2571,13 +2572,14 @@
             "new_value": "857.0",
             "item_key": "6941a04f13b296a0"
           },
-          "price": "店舗公表値",
+          "price": "¥979",
           "description": "新発売 (2026-12-17)",
           "sourceDate": "新発売 (2026-12-17)",
           "image": "https://www.olivenooka.jp/menu/images/menu/a05.png",
           "isOfficial": true,
           "imageMethod": "official_site_search",
-          "sourceUrl": "https://www.olivenooka.jp/menu/index.html"
+          "sourceUrl": "https://www.olivenooka.jp/menu/index.html",
+          "priceMethod": "gemini_extract"
         },
         {
           "id": "tabecal_olive-no-oka_7738a09b401b7c49",
@@ -2648,7 +2650,7 @@
           "name": "花椒からあげの鉄板担々定食",
           "description": "税込￥1,089。からやま公式発表の期間限定・新メニュー",
           "price": "税込￥1,089",
-          "sourceUrl": "https://www.arclandservice.co.jp/karayama/menu/item_19626/?identifier=",
+          "sourceUrl": "https://www.arclandservice.co.jp/karayama/menu/19690/?identifier=",
           "emoji": "🍗",
           "bg": "#fef08a",
           "isLimited": true,
@@ -2665,7 +2667,7 @@
           "name": "花椒からあげ合盛り定食",
           "description": "税込￥935。からやま公式発表の期間限定・新メニュー",
           "price": "税込￥935",
-          "sourceUrl": "https://www.arclandservice.co.jp/karayama/menu/item_19628/?identifier=",
+          "sourceUrl": "https://www.arclandservice.co.jp/karayama/menu/19692/?identifier=",
           "emoji": "🍗",
           "bg": "#fef08a",
           "isLimited": true,
@@ -2682,7 +2684,7 @@
           "name": "花椒からあげ(１個)",
           "description": "税込￥176。からやま公式発表の期間限定・新メニュー",
           "price": "税込￥176",
-          "sourceUrl": "https://www.arclandservice.co.jp/karayama/menu/item_19635/?identifier=",
+          "sourceUrl": "https://www.arclandservice.co.jp/karayama/menu/19693/?identifier=",
           "emoji": "🍗",
           "bg": "#fef08a",
           "isLimited": true,
@@ -2945,7 +2947,7 @@
           "brandSlug": "sutadonya",
           "category": "期間限定",
           "name": "すた丼屋流 チャーハン",
-          "description": "【累計20万食突破 大好評感謝キャンペーン】12/14（月）～12/20（日）「チャーハン」全品100円引き！",
+          "description": "【累計20万食突破 大好評感謝キャンペーン ご好評につき継続！】12/14（月）より「チャーハン」全品100円引き！",
           "price": "¥1,220",
           "sourceUrl": "https://sutadonya.com/2026/12/11/12932/",
           "emoji": "🥩",
