@@ -1,11 +1,16 @@
 {
-  "generated_at": "2026-12-14T09:28:14+09:00",
+  "generated_at": "2026-12-21T09:28:14+09:00",
   "prices": {
     "mcdonalds": {
       "とろ～り3種のチーズのビーフシチューパイ": {
         "price": "¥250~",
         "source": "https://www.mcdonalds.co.jp/products/2510/",
         "checked_at": "2026-12-07"
+      },
+      "とろ～りオニオングラタン風グラコロ": {
+        "price": "¥510~",
+        "source": "https://www.mcdonalds.co.jp/company/news/2026/1209a/",
+        "checked_at": "2026-12-21"
       }
     },
     "joyfull": {
@@ -62,6 +67,13 @@
         "price": "¥980",
         "source": "https://www.kagetsu.co.jp/menu/newitem-247/",
         "checked_at": "2026-12-07"
+      }
+    },
+    "olive-no-oka": {
+      "～トリュフ香る～ローストポークと半熟卵のクリーム": {
+        "price": "¥979",
+        "source": "https://www.olivenooka.jp/menu/data/menu_season.csv",
+        "checked_at": "2026-12-21"
       }
     }
   }
