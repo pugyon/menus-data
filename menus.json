@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T07:05:51.676Z",
+  "generated_at": "2026-12-22T07:28:43.165Z",
   "chains": {
     "bikkuri-donkey": {
       "name": "びっくりドンキー",
@@ -1950,14 +1950,13 @@
             "new_value": "153.0",
             "item_key": "f4d759ee0a8ad2c5"
           },
-          "price": "¥380",
+          "price": "¥400",
           "description": "新発売 (2026-12-15)",
           "sourceDate": "新発売 (2026-12-15)",
           "image": "https://cmsimage.akindo-sushiro.co.jp/news/261215_pistachio_chicken_LP_01_01.jpg",
           "isOfficial": true,
           "imageMethod": "official_site_search",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/campaign/detail.php?id=4635",
-          "priceMethod": "sushiro_store_menu"
+          "sourceUrl": "https://www.akindo-sushiro.co.jp/campaign/detail.php?id=4635"
         },
         {
           "id": "tabecal_sushiro_e03fb9ec2c2207cf",
@@ -2052,14 +2051,13 @@
             "new_value": "70.0",
             "item_key": "6b300774a6ccedde"
           },
-          "price": "¥270",
+          "price": "¥290",
           "description": "新発売 (2026-12-15)",
           "sourceDate": "新発売 (2026-12-15)",
           "image": "https://cmsimage.akindo-sushiro.co.jp/menu/261215_4048.png",
           "isOfficial": true,
           "imageMethod": "official_site_search",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/",
-          "priceMethod": "sushiro_store_menu"
+          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/"
         },
         {
           "id": "tabecal_sushiro_9d5cb0d50a378523",
