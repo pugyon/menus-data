@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T07:03:02.156Z",
+  "generated_at": "2026-12-24T07:18:45.196Z",
   "chains": {
     "bikkuri-donkey": {
       "name": "びっくりドンキー",
@@ -2047,14 +2047,13 @@
             "new_value": "338.0",
             "item_key": "e03fb9ec2c2207cf"
           },
-          "price": "¥270",
+          "price": "¥290",
           "description": "新発売 (2026-12-15)",
           "sourceDate": "新発売 (2026-12-15)",
           "image": "https://cmsimage.akindo-sushiro.co.jp/news/261215_pistachio_chicken_LP_01_04.jpg",
           "isOfficial": true,
           "imageMethod": "official_site_search",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/campaign/detail.php?id=4635",
-          "priceMethod": "sushiro_store_menu"
+          "sourceUrl": "https://www.akindo-sushiro.co.jp/campaign/detail.php?id=4635"
         },
         {
           "id": "tabecal_sushiro_c753e771f17ddd45",
@@ -3003,68 +3002,51 @@
           "brand": "ココス",
           "brandSlug": "cocos-jpn",
           "category": "期間限定",
-          "name": "有頭海老フライ＆ビーフハンバーグステーキ",
-          "description": "数量限定 肉の旨みがぎゅっと詰まったビーフハンバーグステーキと、 サクサクの衣に包まれたプリプリ食感...",
-          "price": "税込¥1,529",
-          "sourceUrl": "https://www.cocos-jpn.co.jp/menu_contents/20261218_gochisou2612.html",
+          "name": "濃厚うにの贅沢クリームパスタ",
+          "description": "濃厚な甘みのうにのペーストに 2 種類の醤油をあわせ、 うにの旨みを引き立てた奥深い味わいのクリーム...",
+          "price": "税込¥1,419",
+          "sourceUrl": "https://www.cocos-jpn.co.jp/menu_contents/monthlyfair2701.html",
           "emoji": "🍽️",
           "bg": "#fef3c7",
           "isLimited": true,
           "isNew": true,
           "isOfficial": true,
           "sourceDate": "限定フェア・今月のグルメ",
-          "image": "https://www.cocos-jpn.co.jp/menu_contents/files/menu_images/gochisou_bhb2612_pc.jpg"
+          "image": "https://www.cocos-jpn.co.jp/menu_contents/files/menu_images/seafood_pasta_monthly2701_pc.jpg"
         },
         {
           "id": "cocos_lim_20",
           "brand": "ココス",
           "brandSlug": "cocos-jpn",
           "category": "期間限定",
-          "name": "有頭海老フライ＆ビーフシチュー包み145g",
-          "description": "数量限定 ココス自慢の包み焼きハンバーグと、サクサクの衣とプリプリ食感が魅力の大きな有頭海老フライを...",
-          "price": "税込¥1,639",
-          "sourceUrl": "https://www.cocos-jpn.co.jp/menu_contents/20261218_gochisou2612.html",
+          "name": "うに2倍！濃厚うにの贅沢クリームパスタ",
+          "description": "「濃厚うにの贅沢クリームパスタ」のトッピングの うにの量を 2 倍に増量した贅沢な一皿です。 濃厚な...",
+          "price": "税込¥2,079",
+          "sourceUrl": "https://www.cocos-jpn.co.jp/menu_contents/monthlyfair2701.html",
           "emoji": "🍽️",
           "bg": "#fef3c7",
           "isLimited": true,
           "isNew": true,
           "isOfficial": true,
           "sourceDate": "限定フェア・今月のグルメ",
-          "image": "https://www.cocos-jpn.co.jp/menu_contents/files/menu_images/gochisou_beefstew_foilpack2612_pc.jpg"
+          "image": "https://www.cocos-jpn.co.jp/menu_contents/files/menu_images/double_seafood_pasta_monthly2701_pc.jpg"
         },
         {
           "id": "cocos_lim_21",
           "brand": "ココス",
           "brandSlug": "cocos-jpn",
           "category": "期間限定",
-          "name": "有頭海老フライ＆カットステーキ130g",
-          "description": "数量限定 ジューシーなカットステーキに、プリプリ食感の大きな有頭海老フライをが付いてくる！ お肉と海...",
-          "price": "税込¥1,969",
-          "sourceUrl": "https://www.cocos-jpn.co.jp/menu_contents/20261218_gochisou2612.html",
+          "name": "濃厚うに丼",
+          "description": "ふっくらと炊き上げたごはんに特製の海鮮ダレをかけ、刻みのりを敷き、 ミョウバン不使用の風味豊かなうに...",
+          "price": "税込¥2,229",
+          "sourceUrl": "https://www.cocos-jpn.co.jp/menu_contents/monthlyfair2701.html",
           "emoji": "🍽️",
           "bg": "#fef3c7",
           "isLimited": true,
           "isNew": true,
           "isOfficial": true,
           "sourceDate": "限定フェア・今月のグルメ",
-          "image": "https://www.cocos-jpn.co.jp/menu_contents/files/menu_images/gochisou_cutsteak2612_pc.jpg"
-        },
-        {
-          "id": "cocos_lim_22",
-          "brand": "ココス",
-          "brandSlug": "cocos-jpn",
-          "category": "期間限定",
-          "name": "単品 有頭海老フライ",
-          "description": "数量限定 プリプリで大きい有頭海老フライを単品でもお楽しみいただけます。 お好きなメニューにプラスし...",
-          "price": "税込¥440",
-          "sourceUrl": "https://www.cocos-jpn.co.jp/menu_contents/20261218_gochisou2612.html",
-          "emoji": "🍽️",
-          "bg": "#fef3c7",
-          "isLimited": true,
-          "isNew": true,
-          "isOfficial": true,
-          "sourceDate": "限定フェア・今月のグルメ",
-          "image": "https://www.cocos-jpn.co.jp/menu_contents/files/menu_images/gochisou_fried_shrimp2612_pc.jpg"
+          "image": "https://www.cocos-jpn.co.jp/menu_contents/files/menu_images/seafood_ricebowl_monthly2701_pc.jpg"
         }
       ]
     },
